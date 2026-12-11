@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-APP_PATH="${1:-/Applications/TwoFA.app}"
+APP_PATH="/Applications/TwoFA.app"
 PLIST_PATH="$HOME/Library/LaunchAgents/com.elliotreich.twofa.plist"
 if [[ ! -x "$APP_PATH/Contents/MacOS/twofa" ]]; then
   echo "TwoFA.app was not found at $APP_PATH" >&2
@@ -15,11 +15,8 @@ cat > "$PLIST_PATH" <<PLIST
 <plist version="1.0">
 <dict>
   <key>Label</key><string>com.elliotreich.twofa</string>
-  <key>ProgramArguments</key><array><string>$APP_PATH/Contents/MacOS/twofa</string></array>
+  <key>ProgramArguments</key><array><string>/usr/bin/open</string><string>-g</string><string>-a</string><string>/Applications/TwoFA.app</string></array>
   <key>RunAtLoad</key><true/>
-  <key>KeepAlive</key><true/>
-  <key>StandardOutPath</key><string>$HOME/Library/Logs/TwoFA.log</string>
-  <key>StandardErrorPath</key><string>$HOME/Library/Logs/TwoFA.log</string>
 </dict>
 </plist>
 PLIST

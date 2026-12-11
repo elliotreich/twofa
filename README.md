@@ -23,7 +23,7 @@ A native macOS daemon that watches for incoming SMS 2FA codes and automatically 
 Download **TwoFA-…-macOS.zip** from [Releases](https://github.com/elliotreich/twofa/releases). This build supports Apple silicon and macOS 13 or later.
 
 1. Unzip the archive and drag **TwoFA.app** into **Applications**.
-2. Open TwoFA. If macOS blocks it, go to System Settings → Privacy & Security and click **Open Anyway**.
+2. Open TwoFA. In the warning, click **Done**, then go to System Settings → Privacy & Security and click **Open Anyway**.
 3. Grant TwoFA Full Disk Access as described below, then reopen the app.
 
 The release is signed with an Apple Development certificate. macOS may block its first launch, and updates require approval again through **Open Anyway**.
@@ -66,10 +66,10 @@ macOS grants this permission to the app's signed identity and path. After instal
 
 ### Launch at login
 
-After moving the app into Applications, run:
+After moving the app into Applications, run this bundled installer in Terminal:
 
 ```bash
-./scripts/install-launch-agent.sh
+/Applications/TwoFA.app/Contents/Resources/install-launch-agent.sh
 ```
 
 This installs a per-user LaunchAgent. The script prints the command to disable it.
