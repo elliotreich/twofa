@@ -11,7 +11,7 @@ let package = Package(
         .executableTarget(
             name: "TwoFA",
             path: ".",
-            exclude: ["README.md", "LICENSE", ".gitignore"],
+            exclude: ["README.md", "LICENSE", ".gitignore", "VERSION", "CHANGELOG.md", "scripts", "build", "dist"],
             sources: ["main.swift"],
             resources: [.copy("Resources")]
         )
