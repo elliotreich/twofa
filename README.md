@@ -18,6 +18,16 @@ A native macOS daemon that watches for incoming SMS 2FA codes and automatically 
 - Xcode 16+ or Swift 6+ (for `swift build`)
 - Full Disk Access permission for `~/Library/Messages/chat.db`
 
+## Download
+
+Download **TwoFA-…-macOS.zip** from [Releases](https://github.com/elliotreich/twofa/releases). This build supports Apple silicon and macOS 13 or later.
+
+1. Unzip the archive and drag **TwoFA.app** into **Applications**.
+2. Open TwoFA. In the warning, click **Done**, then go to System Settings → Privacy & Security and click **Open Anyway**.
+3. Grant TwoFA Full Disk Access as described below, then reopen the app.
+
+The release is signed with an Apple Development certificate. macOS may block its first launch, and updates require approval again through **Open Anyway**.
+
 ## Build & Run
 
 ```bash
@@ -48,9 +58,21 @@ daemon executable; app packaging should copy this asset to
 
 The app needs Full Disk Access to read `~/Library/Messages/chat.db`:
 
-1. System Settings → Privacy & Security → Full Disk Access
-2. Add your terminal (or the built binary) and enable it
-3. Restart the app
+1. Open System Settings → Privacy & Security → Full Disk Access.
+2. Click **+**, select `/Applications/TwoFA.app`, and enable it.
+3. Quit and reopen TwoFA.
+
+macOS grants this permission to the app's signed identity and path. After installing a rebuilt or re-signed TwoFA.app, remove the old app from Full Disk Access and add the new build again if it can no longer read Messages.
+
+### Launch at login
+
+After moving the app into Applications, run this bundled installer in Terminal:
+
+```bash
+/Applications/TwoFA.app/Contents/Resources/install-launch-agent.sh
+```
+
+This installs a per-user LaunchAgent. The script prints the command to disable it.
 
 ## How It Works
 
@@ -111,7 +133,7 @@ The parser regression suite is currently implemented as a self-test rather than 
 ## Maintenance
 
 - **State file:** `~/.cache/twofa-state.json` stores last-seen `ROWID`. Delete it to re-process from newest.
-- **Launch at login:** copy `.build/release/twofa` to a fixed path and add a LaunchAgent plist with `RunAtLoad`.
+- **Launch at login:** run `scripts/install-launch-agent.sh` after placing TwoFA.app in Applications.
 - **Updates:** `git pull && swift build -c release` — no migrations.
 - **Debugging:** logs go to stdout with ISO timestamps; DB errors are rate-limited to once per 5 min. OTP values, sender identifiers, and message contents are never printed to logs or `--parse-hex` output. The user-facing popup and clipboard still deliberately show or hold the OTP briefly; clipboard history managers may retain it.
 
